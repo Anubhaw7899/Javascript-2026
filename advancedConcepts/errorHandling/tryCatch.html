@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Handling with Try Catch</title>
+</head>
+<body>
+    
+    <script>
+
+        // TRY-CATCH :- catch is executed when there is some runtime error
+
+        try{
+        // let data = JSON.parse("mOHITDecodes");  //runtime error
+        // const data="123;   //Syntax error
+        const data=123;
+        data=24;    //runtime Error
+        console.log(data);
+        }
+        // we can use this catch block for showing alternative UIs on any error from api call or any error
+        catch(e){
+            console.log("There is some error in Parsing JSON");
+        }
+        
+    </script>
+</body>
+</html>

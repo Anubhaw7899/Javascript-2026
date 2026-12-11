@@ -1,0 +1,8 @@
+1. An execution context is the environment in which JavaScript evaluates code and manages variables, scope, and the value of `this`.
+2. JavaScript has three execution-context types: global, function, and eval; function contexts are created whenever a function is called.
+3. The global execution context is created first, creates the global object, sets `this` to the global object in scripts, and provides the outermost scope.
+4. Every execution context has a lexical environment for `let`, `const`, and block scope, plus a variable environment for `var` and function declarations.
+5. During the creation phase, JavaScript sets up the scope chain, determines `this`, allocates declarations, and initializes `var` with `undefined` while `let` and `const` remain in the temporal dead zone.
+6. During the execution phase, JavaScript runs statements, assigns values, evaluates expressions, and executes function calls using the prepared environment.
+7. The call stack tracks execution contexts in LIFO order: a called function is pushed onto the stack and is popped after it returns or finishes.
+8. Closures retain access to a function's lexical environment after its execution context is removed, while asynchronous callbacks wait for the call stack to empty before the event loop schedules them.

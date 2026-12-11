@@ -1,0 +1,47 @@
+<!-- Local Storage -->
+ <!-- This is a browser storage system, 
+  Data is stored in browser,  
+  It is stored till not deleted manually, 
+  It is stored in key:valye pair,
+  Data size to be stored is 5MB to 10MB,
+  Data is stored on sitespecific,
+  use windows.localStorage for getting the data
+ 
+ -->
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Console</title>
+ </head>
+ <body>
+    <h1>Check Console Output</h1>
+
+    <script>
+
+         // setting and accessing items
+        localStorage.setItem('name','Test User');
+        localStorage.setItem('age', '28');
+        console.log("Local Storage", localStorage);
+        console.log("Name", localStorage.name);
+
+      //   getting Items
+      const name= localStorage.getItem('name');
+      const age = localStorage.getItem('age');
+      console.log(`Name is ${name} and age is ${age}`);
+
+      // clearing or removing items
+      localStorage.removeItem('name');  //removing one item
+      localStorage.clear();  //removing all items
+
+      console.log("Local Storage", localStorage);
+
+
+      
+      
+        
+    </script>
+ </body>
+ </html>
