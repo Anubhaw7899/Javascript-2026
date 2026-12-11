@@ -1,0 +1,44 @@
+<!-- 
+ 
+- Debouncing is a technique used to limit the rate at which a function is executed.
+- It ensures that the function is only called after a certain period of inactivity.
+- Commonly used in scenarios like handling input events, window resizing, or scrolling to improve performance and reduce unnecessary function calls.
+- Debouncing helps in avoiding excessive function calls that can lead to performance issues, especially in cases where events are triggered frequently in a short period of time.
+- It is often implemented using a timer that resets every time the event is triggered, ensuring that the function is only executed after the specified delay has passed without any new events.
+- Example use cases include search input fields where the search function is triggered only after the user stops typing, or window resize events where the layout adjustment function is called only after resizing has stopped.
+- Debouncing is particularly useful in improving the performance and responsiveness of web applications by reducing the frequency of function execution in response to high-frequency events.
+- It is often contrasted with throttling, another technique used to control the rate of function execution, where throttling ensures that a function is called at most once in a specified time interval, regardless of how many times the event is triggered.
+- While debouncing delays the execution until after a period of inactivity, throttling enforces a maximum execution rate, making it suitable for scenarios where regular updates are needed but excessive calls should be avoided, such as handling scroll events or updating live data at controlled intervals.
+- In summary, debouncing is ideal for reducing the frequency of function calls triggered by rapid, successive events, while throttling is useful for ensuring consistent execution at a controlled rate, providing a balance between responsiveness and performance optimization.
+- Both techniques are essential tools in modern web development for optimizing performance and enhancing user experience, especially in applications that involve frequent user interactions or dynamic content updates.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debouncing Example</title>
+</head>
+<body>
+    <input type="text" id="search" placeholder="Type to search...">
+    <p id="result"></p>
+    <script>
+        function debounce(func,delay){
+            let timeOutId;
+            return function(...args){
+                clearTimeout(timeOutId);
+                timeOutId = setTimeout(()=>{
+                    func.apply(this,args)
+                },delay)
+            }
+        }
+
+        const fetchData = (event)=>{
+            console.log('Fetching Data for: ', event.target.value);
+        }
+        const debounceField = debounce(fetchData,1000)
+        document.getElementById('search').addEventListener('input', debounceField);
+    </script>
+</body>
+</html>

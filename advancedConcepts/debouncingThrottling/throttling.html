@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Throttling Example</title>
+    <style>
+        body{
+            height: 2000px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Scroll Down and check console for throttling Example</h2>
+    <script>
+        function throttle(func,limitDelay){
+            let inThrottle;
+            return function(...args){
+                if(!inThrottle){
+                    func.apply(this,args);
+                    inThrottle=true;
+                    setTimeout(()=>{
+                        inThrottle = false;
+                    },limitDelay)
+                }
+            }
+        }
+        function handleScroll(){
+            console.log('Scroll Event Triggered',new Date().toLocaleDateString());
+            
+        }
+        const throttleFile = throttle(handleScroll,2000);
+        window.addEventListener('scroll',throttleFile);
+    </script>
+</body>
+</html>

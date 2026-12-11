@@ -1,0 +1,38 @@
+<!-- 
+ - Cookies  - these are small data files, stored in browser
+ - user authentication, session management
+ - expiry date - some with itself  (specified Exipry date)
+
+ - max storge capacity is 4kB
+
+ - we use cookies to store data from the server response or even from client side, which we can use later without server response
+
+ - Cookies are the storage system which are most widely used
+- Cookies are sent to the server with every HTTP request for the specified path, allowing the server to maintain stateful information about the client.
+- Cookies can also be accessed and modified on the client side using JavaScript, providing a way to store and retrieve small amounts of data without server interaction.
+- Cookies have limitations such as size restrictions (typically around 4KB) and security considerations, as they can be accessed by client-side scripts unless marked as HttpOnly.
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies</title>
+</head>
+<body>
+    <h1>Check Application Storage</h1>
+
+    <script>
+        // Setting cookies with name and age, including expiry date and path
+        // The 'expires' attribute defines when the cookie will be deleted
+        // The 'path' attribute specifies the URL path for which the cookie is valid
+        // we set cookies with the document.cookie property, specifying the name, value, expiry date, and path for each cookie
+        // This allows us to store small pieces of data on the client side that can be accessed later without making a server request
+        document.cookie="name=Test User; expires=Fri, 27 Nov 2026 12:00:00 GMT; path=/";
+        document.cookie="age=25; expires=Fri, 27 Nov 2026 12:00:00 GMT; path=/";
+        console.log("Cookies",document.cookie);
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!-- 
+    2.sessionStorage
+    - sessionStorage is same as localStorage but its data gets cleared as we close the tab or session
+      unlike licalStorage where we manually clear the data  
+    - key:value pair
+    - max storage capacity is 5MB
+    - this is also called as TAB or SESSION storage
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sessionStorage</title>
+</head>
+<body>
+    
+    <h1>Check Application Storage</h1>
+
+    <script>
+        // setting and accessing items in sessionStorage
+        sessionStorage.setItem('name','Test User');
+        sessionStorage.setItem('age','28');
+
+        const user = sessionStorage;
+        console.log("User:", user);
+
+        // clearing sessionStorage
+        sessionStorage.removeItem('name');  //removes one item
+        sessionStorage.clear();  //removes all items
+        
+        
+
+    </script>
+
+</body>
+</html>
